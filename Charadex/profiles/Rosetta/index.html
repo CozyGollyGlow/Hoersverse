@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Rosetta</title>
+    <link id="stylesheet" rel="stylesheet" href="../../styles/character_styles.css">
+</head>
+<body>
+    <div id="character">
+        <div id="pic-div">
+            <img id="character-pic" src="../../assets/characters/rosetta/rosetta.png">
+        </div>
+        <div id="description-div">
+            <h1>Rosetta</h1>
+            <p>Age: 38-39 <tag class="stardust">SD</tag></p>
+            <p>Race: Unicorn</p>
+            <p>Pronouns: She/Her</p>
+            <hr>
+            <p><tag class="stardust">Stardust</tag>EASA astronaut and captain of the Stardust 21 mission</p>
+        </div>
+    </div>
+
+    <div id="colors"></div>
+    
+    <div id="pictures">
+        <div class="pic">
+            <h3>Refsheet <tag class="stardust">SD</tag></h3>
+            <img src="../../assets/characters/rosetta/rosetta_refsheet.png">
+        </div>
+        <div class="pic">
+            <h3>Jumpsuit <tag class="stardust">SD</tag></h3>
+            <img src="../../assets/characters/rosetta/rosetta_jumpsuit.png">
+        </div>
+    </div>
+    <script src="../../scripts/profile.js"></script>
+    <script>
+        addCategory("coat-cat", "Coat");
+        addColor("coat-cat", "Fill", "#ce99e9")
+        addColor("coat-cat", "Freckles", "#e6c6f5")
+
+        addCategory("mane-cat", "Mane & Tail");
+        addColor("mane-cat", "Fill 1", "#8e2cc1")
+        addColor("mane-cat", "Fill 2", "#e9e7ec")
+
+        addCategory("eyes-cat", "Eyes");
+        addColor("eyes-cat", "Eyes", "#fdd22b")
+
+        addCategory("jacket-cat", "Jacket");
+        addColor("jacket-cat", "Fill", "#585d7a")
+    </script>
+</body>
+</html>
