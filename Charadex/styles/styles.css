@@ -32,7 +32,7 @@ p {
     display: flex;
     gap: 10px;
     flex-wrap: wrap;
-    width: 80%;
+    width: 75%;
     justify-content: center;
 }
 
@@ -59,15 +59,22 @@ p {
 .character {
     cursor: pointer;
     padding-top: 5px;
-    height: 175px;
-    width: 175px;
-    border: 1px solid white;
+    height: 200px;
+    width: 200px;
+    border: 1px solid rgba(255, 255, 255, 0.5);
     background-color: rgba(0, 0, 0, 0.3);
     border-radius: 5px;
     display: flex;
     flex-direction: column;
     justify-content: flex-end;
     align-items: center;
+    transition: background-color 0.2s, border-color 0.2s, transform 0.2s;
+}
+
+.character:hover {
+    background-color: rgba(255, 255, 255, 0.2);
+    border-color: white;
+    transform: scale(1.05);
 }
 
 #character-pic {
