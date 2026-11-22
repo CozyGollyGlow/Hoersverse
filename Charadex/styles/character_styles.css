@@ -102,6 +102,12 @@ tag.stardust {
     width: 35px;
     height: 35px;
     cursor: pointer;
+    transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+.color-sample:hover {
+    border-color: #fff;
+    box-shadow: 0 0 0 2px rgba(255, 255, 255, 0.8);
 }
 
 .color {
@@ -144,4 +150,23 @@ tag.stardust {
     display: block;
     max-width: 100%;
     object-fit: contain;
+}
+
+.copy-tooltip {
+    position: fixed;
+    transform: translate(-50%, -150%);
+    background-color: rgba(0, 0, 0, 0.8);
+    color: white;
+    padding: 4px 8px;
+    border-radius: 5px;
+    font-size: 13px;
+    pointer-events: none;
+    opacity: 0;
+    transition: opacity 0.2s, transform 0.2s;
+    z-index: 1000;
+}
+
+.copy-tooltip.visible {
+    opacity: 1;
+    transform: translate(-50%, -180%);
 }

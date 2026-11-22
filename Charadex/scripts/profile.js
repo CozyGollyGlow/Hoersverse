@@ -18,6 +18,23 @@ function addCategory(id, title, tags = []) {
     colors_cat.appendChild(new_cat);
 }
 
+function showTooltip(x, y, text = 'Copied to clipboard!') {
+    const tip = document.createElement('div');
+    tip.classList.add('copy-tooltip');
+    tip.textContent = text;
+    tip.style.left = `${x}px`;
+    tip.style.top = `${y}px`;
+    document.body.appendChild(tip);
+
+    // next frame, so the transition triggers
+    requestAnimationFrame(() => tip.classList.add('visible'));
+
+    setTimeout(() => {
+        tip.classList.remove('visible');
+        tip.addEventListener('transitionend', () => tip.remove(), { once: true });
+    }, 800);
+}
+
 function addColor(catId, title, hex){
     const parent_cat = document.getElementById(catId);
 
@@ -29,11 +46,12 @@ function addColor(catId, title, hex){
     color_sample.style.backgroundColor = hex;
     new_color.appendChild(color_sample)
 
-    color_sample.addEventListener('click', () => {
+    color_sample.addEventListener('click', (e) => {
         navigator.clipboard.writeText(hex).then(() => {
-            alert('Copied to clipboard!');
+            showTooltip(e.clientX, e.clientY, 'Copied to clipboard!');
         }).catch(err => {
             console.error('Failed to copy: ', err);
+            showTooltip(e.clientX, e.clientY, 'Copy failed');
         });
     });
 
