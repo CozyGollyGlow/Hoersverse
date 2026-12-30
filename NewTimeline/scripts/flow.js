@@ -9,6 +9,7 @@ const flows = [
         events: [
             { start: 2010, label: "Return of Princess Luna" },
             { start: 2036, label: "Twilight elected Prime Minister" },
+            { start: 2037, label: "Equestrian Revolution" },
             { start: 2045, label: "Launch of Stardust 21" }
         ]
     },
@@ -18,7 +19,8 @@ const flows = [
         color: "#808080",
         events: [
             { start: 2010, label: "Return of Princess Luna" },
-            { start: 2037, label: "The Sundown" },
+            { start: 2037, label: "Equestrian Revolution" },
+            { start: 2038, label: "The Sundown" },
             { start: 2077, label: "Start of the Sunjackers" }
         ]
     },
@@ -51,8 +53,8 @@ const flows = [
         lifetime: { start: 2017, label: "Born December 17th, 2017" },
         events: [
             { start: 2029, label: "Gets their cutie mark" },
-            { start: 2038, label: "Kwadube Observatory Visit" },
-            { start: 2035, end: 2038.88, label: "University" }
+            { start: 2035, end: 2037.88, label: "University" },
+            { start: 2045, label: "Resign from the CINS" },
         ]
     },
     {
@@ -108,6 +110,7 @@ const flows = [
         lifetime: { start: 2042, label: "Birth date estimated to 2042" },
         events: [
             { start: 2052.5, label: "Death of their mother" },
+            { start: 2072, end: 2074, label: "Serve in Capra" }
         ]
     },
     {
