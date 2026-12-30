@@ -21,6 +21,7 @@ const flows = [
             { start: 2010, label: "Return of Princess Luna" },
             { start: 2037, label: "Equestrian Revolution" },
             { start: 2038, label: "The Sundown" },
+            { start: 2072, label: "Equestria's roads become automated by law" },
             { start: 2077, label: "Start of the Sunjackers" }
         ]
     },
@@ -61,7 +62,7 @@ const flows = [
         id: "aurora",
         name: "Aurora",
         color: "#ffe49d",
-        lifetime: { start: 2015, label: "Birth date unknown (~2015 ?)" },
+        lifetime: { start: 2016, label: "Birth date unknown (~2016 ?)" },
         events: [
             { start: 2044.12, end: 2064, label: "EASA Astronaut" }
         ]
@@ -70,7 +71,7 @@ const flows = [
         id: "rosetta",
         name: "Rosetta",
         color: "#ce99e9",
-        lifetime: { start: 2003, label: "Birth date unknown (~2003 ?)" },
+        lifetime: { start: 2010, label: "Birth date unknown (~2010 ?)" },
         events: [
             { start: 2038, label: "Kwadube Observatory Visit" },
             { start: 2044.12, end: 2064, label: "EASA Astronaut" }
@@ -89,7 +90,7 @@ const flows = [
         id: "wolfram",
         name: "Wolfram",
         color: "#9fbacd",
-        lifetime: { start: 2005, label: "Birth date unknown (~2005 ?)" },
+        lifetime: { start: 2000, label: "Birth date unknown (~2000 ?)" },
         events: [
             { start: 2044.12, end: 2064, label: "EASA Astronaut" }
         ]
@@ -127,6 +128,7 @@ const flows = [
         color: "#58abfe",
         lifetime: { start: 2052, label: "Birth date unknown" },
         events: [
+            { start: 2069, end: 2072, label: "Serve in Capra" }
         ]
     },
     {
