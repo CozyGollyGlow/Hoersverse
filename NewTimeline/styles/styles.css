@@ -145,13 +145,14 @@ h1 {
     align-items: center;
     border-radius: 4px;
     text-align: center;
-    font-size: 14px;
+    font-size: 12px;
+    line-height: 1.1;
     color: #000;
 }
 
 .event-dot {
     position: absolute;
-    top: 25%;
+    top: 10px;
     width: 8px;
     height: 8px;
     background: red;

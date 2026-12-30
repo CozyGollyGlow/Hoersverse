@@ -75,6 +75,7 @@ function renderDurableEvent(e, color) {
     div.style.width = (e.end - e.start) * scale + "px";
     div.style.background = color;
     div.textContent = e.label;
+    div.title = `${e.label} (${Math.floor(e.start)} - ${Math.floor(e.end)})`; // using the title so that it shows full text when hovering
     return div;
 }
 
@@ -83,6 +84,8 @@ function renderPointEvent(e) {
     const dot = document.createElement("div");
     dot.className = "event-dot";
     dot.style.left = (e.start - CONFIG.tlStart) * scale + CONFIG.offset + "px";
+    dot.title = `${e.label} (${Math.floor(e.start)})`;
+
 
     const label = document.createElement("span");
     label.className = "event-dot-label";
@@ -123,6 +126,25 @@ function renderFlow(flow, maxTime) {
     return row;
 }
 
+// Move overlapping point labels onto lower lines for readability
+function stackLabels() {
+    container.querySelectorAll(".row-events").forEach(box => {
+        const laneEnds = []; // right edge of the last label on each line
+
+        [...box.querySelectorAll(".event-dot-label")]
+            .map(el => ({ el, rect: el.getBoundingClientRect() }))
+            .sort((a, b) => a.rect.left - b.rect.left)
+            .forEach(({ el, rect }) => {
+                let lane = laneEnds.findIndex(end => rect.left >= end + 6); //6 for the 6px gap
+                if (lane === -1) lane = laneEnds.length;
+                laneEnds[lane] = rect.right;
+                el.parentElement.style.top = (10 + lane * 28) + "px";
+            });
+
+        if (laneEnds.length > 1) box.style.height = (40 + (laneEnds.length - 1) * 28) + "px";
+    });
+}
+
 // Display a whole timeline (rendering the axis and the flows)
 function displayTimeline(timeline) {
     currentTimeline = timeline;
@@ -134,6 +156,7 @@ function displayTimeline(timeline) {
 
     renderAxis(maxTime);
     timeline.forEach(flow => container.appendChild(renderFlow(flow, maxTime)));
+    stackLabels(); // Stack the labels to prevent them overlapping
 }
 
 /*** Toggling between the two timelines ***/
